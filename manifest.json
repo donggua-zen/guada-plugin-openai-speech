@@ -1,0 +1,14 @@
+{
+  "id": "openai-speech",
+  "name": "OpenAI 兼容语音",
+  "version": "1.0.0",
+  "description": "OpenAI 兼容语音接口（/v1/audio/speech 与 /v1/audio/transcriptions），支持复用供应商凭据或手动 API Key。",
+  "author": "GuaDa",
+  "category": "user",
+  "main": "index.js",
+  "entries": {
+    "backend": "index.js"
+  },
+  "apiVersion": 5,
+  "permissions": ["net"]
+}

@@ -1,0 +1,9 @@
+node_modules/
+.test-tmp/
+*.log
+.env
+.env.*
+creds.json
+credentials.json
+.DS_Store
+Thumbs.db
