@@ -6,9 +6,12 @@
   "author": "GuaDa",
   "category": "user",
   "main": "index.js",
+  "icon": "assets/icon.svg",
   "entries": {
     "backend": "index.js"
   },
   "apiVersion": 5,
-  "permissions": ["net"]
+  "permissions": [
+    "net"
+  ]
 }
