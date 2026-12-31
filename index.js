@@ -12,6 +12,9 @@
  * - credentialMode=manual → runtime.config.apiKey + baseUrl。
  *
  * 不 import 宿主源码：生产环境只保证 CJS + Node 全局 fetch/FormData/Blob。
+ *
+ * 入口为 PluginApi v6：apply(ctx) → ctx.speech.register(engine)，
+ * 入参与 v5 registerSpeechEngine 完全一致（SpeechEngine）。
  */
 
 const ASR_TIMEOUT_MS = 60_000;
@@ -524,15 +527,17 @@ class OpenAiCompatibleSpeechPlugin {
     this.manifest = {
       id: 'openai-speech',
       name: 'OpenAI 兼容语音',
-      version: '1.0.0',
+      version: '1.0.1',
       description:
         'OpenAI 兼容语音接口（/v1/audio/speech 与 /v1/audio/transcriptions），支持供应商或手动 Key。',
       category: 'user',
+      apiVersion: 6,
     };
   }
 
-  async onLoad(api) {
-    api.registerSpeechEngine(createOpenAiCompatibleSpeechEngine());
+  /** 装载期：注册语音引擎（禁用再启用不会重复 apply） */
+  async apply(ctx) {
+    ctx.speech.register(createOpenAiCompatibleSpeechEngine());
   }
 }
 

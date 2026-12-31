@@ -61,4 +61,4 @@ node --test test/engine.test.js
 
 ## 版本
 
-`manifest.json` 的 `apiVersion` 为 5，依赖宿主的 `registerSpeechEngine` 与语音引擎条件配置契约。
+`manifest.json` 的 `apiVersion` 为 6，入口为 v6 `apply(ctx)` → `ctx.speech.register(engine)`（入参与 v5 `registerSpeechEngine` 一致），依赖宿主提供的语音引擎条件配置契约。
